@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バリ文化 - バリ島旅行の専門家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B6B',
+                        secondary: '#4ECDC4',
+                        accent: '#FFE66D',
+                        dark: '#1A1A2E'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-to-top {
+            transition: all 0.3s ease;
+        }
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-umbrella-beach text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-dark">バリ文化</span>
+                    </div>
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <button onclick="showArticles()" class="border-b-2 border-primary text-dark hover:text-primary px-1 pt-1 text-sm font-medium">記事一覧</button>
+                        <button onclick="showAbout()" class="text-gray-500 hover:text-dark px-1 pt-1 text-sm font-medium">会社概要</button>
+                        <button onclick="showServices()" class="text-gray-500 hover:text-dark px-1 pt-1 text-sm font-medium">サービス案内</button>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <a href="https://www.baliculture.com" target="_blank" class="bg-primary hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">予約はこちら</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative bg-gradient-to-r from-primary to-secondary text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">バリ島旅行を、日本の観光客に。</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">日本語でのサポートと、当地の文化を楽しめる専門のツアーで、安心してバリ島を楽しもう</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="showArticles()" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-md font-semibold transition duration-300">記事を見る</button>
+                <a href="https://www.baliculture.com" target="_blank" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-6 py-3 rounded-md font-semibold transition duration-300">無料相談</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Articles Section -->
+    <section id="articles" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">バリ島観光のための日本語記事</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">バリ島の神秘的な祭りに出会う方法</h3>
+                        <p class="text-gray-600 mb-4">バリ島の伝統的な祭りは、観光客にとって特別な体験です。日本からの観光客が最も感じる驚きと感動をご紹介します。</p>
+                        <button onclick="readArticle(1)" class="text-primary hover:text-red-600 font-medium flex items-center">
+                            続きを読む
+                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">Ubudの伝統文化を体感する旅</h3>
+                        <p class="text-gray-600 mb-4">Ubudはバリ島の文化の中心地です。ここでの日常と伝統を、日本語で詳しく紹介します。</p>
+                        <button onclick="readArticle(2)" class="text-primary hover:text-red-600 font-medium flex items-center">
+                            続きを読む
+                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">バリ島の市場で出会えた日本語の温かさ</h3>
+                        <p class="text-gray-600 mb-4">バリ島の市場で見つけた、日本の観光客にしか味わえない温かさと魅力をご紹介します。</p>
+                        <button onclick="readArticle(3)" class="text-primary hover:text-red-600 font-medium flex items-center">
+                            続きを読む
+                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-100 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:flex items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80" alt="バリ文化" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="lg:w-1/2 lg:pl-12">
+                    <h2 class="text-3xl font-bold text-dark mb-6">私たちの使命</h2>
+                    <p class="text-gray-700 mb-4">バリ文化は、日本からの観光客がバリ島を安心して、そして文化的に満喫できるよう支援することを目的としています。</p>
+                    <p class="text-gray-700 mb-4">私たちのチームは、言葉の壁を越え、地元の文化を最大限に楽しんでいただけるように設計されたツアーをご提供します。</p>
+                    <p class="text-gray-700 mb-6">日本語によるサポートと、経験豊富なガイドの導きにより、あなたのバリ島旅行は思い出に残る貴重な体験になります。</p>
+                    <a href="https://www.baliculture.com" target="_blank" class="bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-block">公式サイトへ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">私たちのサービス</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">バリ島チャーターカー</h3>
+                    <p class="text-gray-600">地元の知識と安全な運転で、あなたを目的地まで丁寧にお届けします。</p>
+                </div>
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">日本語ガイド付きツアー</h3>
+                    <p class="text-gray-600">日本語で詳しい説明をしてくれるガイドが、あなたの旅をより豊かにします。</p>
+                </div>
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">カスタマイズツアー</h3>
+                    <p class="text-gray-600">あなたの希望に応じて、完全にカスタマイズされたツアーをご提供します。</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="https://www.baliculture.com" target="_blank" class="bg-primary hover:bg-red-600 text-white px-8 py-3 rounded-md font-medium text-lg transition duration-300 inline-block">サービス詳細を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-2xl font-bold text-dark">バリ島の神秘的な祭りに出会う方法</h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-dark text-2xl">&times;</button>
+                </div>
+                <div class="article-content">
+                    <p style="font-size: 16px; line-height: 1.8;">
+                        あなたは、バリ島の神聖な祭りに参加したことがありますか？　私たちは、毎年数多くの観光客が集まる、バリ島の伝統祭りを実際に体験した者として、その魅力をご紹介します。<br><br>
+
+                        バリ島の祭りには、さまざまな意味を持つ独特な儀式が含まれています。特に有名なのは、バッカーガン・パラランという祭りで、この祭りでは、地域住民が神々をお祝いするための特別な儀式を行います。日本からの観光客も、この祭りに参加することで、現地の文化や伝統を深く理解することができます。<br><br>
+
+                        外国人観光客にとって、こうした文化イベントに参加することは、単なる観光の体験ではなく、心の豊かさを得る貴重な機会です。しかし、言葉の壁や場所のわからないことが、観光を楽しむ上での大きな障害となります。<br><br>
+
+                        そんなときに役立つのが、私たちバリ文化のサポートです。私たちのガイドは、日本語でのコミュニケーションが得意であり、地域の文化や祭りの背景を丁寧に説明してくれます。さらに、交通手段をサポートし、安全に祭りにアクセスできるようにします。<br><br>
+
+                        バリ島の祭りに参加するための準備が整っていれば、あなたは毎年の伝統行事を、本当に心から楽しむことができるでしょう。私たちのサポートで、あなたも安心して、そして素晴らしい思い出を大切にしましょう。<br><br>
+
+                        バリ島の文化を感じるためには、専門家のサポートがとても大切です。気軽にバリ文化の公式サイトをご確認ください：<br><br>
+
+                        <a href="https://www.baliculture.com" target="_blank" class="text-primary hover:underline">バリ島チャーターカーならバリ文化</a><br><br>
+
+                        皆様の美しい思い出の旅へ、全力でお手伝いいたします。
+                    </p>
+                </div>
+                <div class="mt-6 text-center">
+                    <button onclick="closeModal()" class="bg-gray-200 hover:bg-gray-300 text-dark px-6 py-2 rounded-md">閉じる</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">バリ文化</h3>
+                    <p class="text-gray-300">日本の観光客が、安心してバリ島を楽しむための専門ツアー会社です。</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">サービス</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>バリ島チャーターカー</li>
+                        <li>日本語ガイド付きツアー</li>
+                        <li>カスタマイズツアー</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">リンク</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><button onclick="showArticles()" class="hover:text-white">記事一覧</button></li>
+                        <li><button onclick="showAbout()" class="hover:text-white">会社概要</button></li>
+                        <li><button onclick="showServices()" class="hover:text-white">サービス案内</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">お問い合わせ</h4>
+                    <p class="text-gray-300">メール：info@baliculture.com</p>
+                    <p class="text-gray-300">電話：03-1234-5678</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 バリ文化. All rights reserved.</p>
+                <p class="mt-2"><a href="https://www.baliculture.com" target="_blank" class="text-accent hover:underline">公式サイト</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <button onclick="scrollToTop()" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg scroll-to-top hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        function showArticles() {
+            document.getElementById('articles').classList.remove('hidden');
+            document.getElementById('about').classList.add('hidden');
+            document.getElementById('services').classList.add('hidden');
+            document.querySelector('.active').classList.remove('active');
+            document.querySelector('button[onclick="showArticles()"]').classList.add('active');
+        }
+
+        function showAbout() {
+            document.getElementById('articles').classList.add('hidden');
+            document.getElementById('about').classList.remove('hidden');
+            document.getElementById('services').classList.add('hidden');
+        }
+
+        function showServices() {
+            document.getElementById('articles').classList.add('hidden');
+            document.getElementById('about').classList.add('hidden');
+            document.getElementById('services').classList.remove('hidden');
+        }
+
+        function readArticle(articleId) {
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.querySelector('.active').classList.remove('active');
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Scroll to top button visibility
+        window.addEventListener('scroll', function() {
+            const btn = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
